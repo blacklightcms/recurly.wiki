@@ -179,7 +179,6 @@ Now we'll look at the specific changes that occurred for each service. The godoc
 
 ## Accounts
 * `client.Accounts.LookupAccountBalance()` renamed to `client.Accounts.Balance()`
-* `client.Accounts.ListNotes()` renamed to `client.Accounts.Notes()`
 * The following changes have been made to the `Account` struct:
   * `Address` changed from `recurly.Address` to `*recurly.Address`
   * Added `CCEmails`
