@@ -256,8 +256,6 @@ NOTE: I am awaiting answers from Recurly API that may impact the structure of th
 
 ## Transactions
 * Removed `client.Transactions.Create()` (deprecated per Recurly). Use the Purchases API instead.
-* In the `Transaction` struct:
-  * Removed `TransactionError`. See error handling and `TransactionFailedError` for how to handle failed transactions.
 * Removed the following helper methods from `CVVResult`
   * `IsMatch()`
   * `IsNoMatch()`
