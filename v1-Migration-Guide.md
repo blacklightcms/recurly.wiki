@@ -118,8 +118,8 @@ if err != nil {
 
 // Or iterate through each of the pages
 for pager.Next() {
-	accounts, err := pager.Fetch(ctx)
-	if err != nil {
+	var accounts []recurly.Account
+	if err := pager.Fetch(ctx, &accounts); err != nil {
 		return err
 	}
 }
@@ -129,8 +129,8 @@ You can also let the library paginate for you and return all of the results at o
 
 ```go
 pager := client.Accounts.List(nil)
-accounts, err := pager.FetchAll(ctx)
-if err != nil {
+var accounts []recurly.Account
+if err := pager.FetchAll(ctx, &accounts); err != nil {
 	return err
 }
 ```
@@ -144,6 +144,11 @@ In order to simplify, the actual value and valid bool on all `Null` types has be
 recurly.NewInt(0)
 recurly.NewBool(true)
 recurly.NewTime(time.Now())
+
+// Or if you have a pointer: validity is determined on if the pointer is non-nil
+recurly.NewIntPtr(v)
+recurly.NewBoolPtr(v)
+recurly.NewTimePtr(v) // v must be non-nil and v.IsZero() must return false to be considered valid
 ```
 
 In addition, each has an `Int()` `Bool()` or `Time()` function (respectively) to access the underlying value:
@@ -154,12 +159,28 @@ recurly.NewBool(true).Bool() // true
 recurly.NewTime(time.Now()).Time() // time.Time, previously *time.Time
 ```
 
+Or to retrieve pointer values (where nil is returned if the value is invalid)
+
+```go
+recurly.NewInt(0).IntPtr() // int ptr with a value of 0
+recurly.NewBool(true).BoolPtr() // bool ptr with a value of true
+recurly.NewTime(time.Now()).TimePtr() // time ptr with a value of time.Now()
+```
+
 If you need to also know if the valid held is valid, you can use the `Value()` function:
 
 ```go
 value, ok := recurly.NewInt(0).Value() // 0, true
 value, ok = recurly.NewBool(false).Value() // false, true
 value, ok = recurly.NewTime(time.Now()).Value() // time.Time, true
+```
+
+Here is what the return values look like for invalid null values (we'll use a zero value to illustrate)
+```go
+var nullInt recurly.NullInt
+nullInt.Int() // returns 0
+nullInt.Value() // returns 0, false
+nullInt.IntPtr() // returns nil
 ```
 
 ### Return `nil, nil` for all `Get()` methods
