@@ -229,7 +229,7 @@ No significant changes.
   * `client.Coupons.Restore()`
   * `client.Coupons.Generate()`
 * The following changes have been made to the `Coupon` struct:
-  * `ID` changed from `uint64` to `int`
+  * `ID` changed from `uint64` to `int64`
   * `SingleUse` field was removed from the `Coupon` struct (deprecated by Recurly)
 
 ## Credit Payments
