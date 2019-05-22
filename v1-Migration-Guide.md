@@ -198,6 +198,9 @@ if err != nil {
 # Service-level changes
 Now we'll look at the specific changes that occurred for each service. The godoc for each of the services will give you more details than this section, but this will call out any important changes.
 
+## API Version
+Updated from `v2.18` to `v2.20`
+
 ## Accounts
 * `client.Accounts.LookupAccountBalance()` renamed to `client.Accounts.Balance()`
 * The following changes have been made to the `Account` struct:
@@ -248,6 +251,11 @@ No significant changes.
   * `client.Purchases.Pending()`
   * `client.Purchases.Capture()`
   * `client.Purchases.Cancel()`
+* Modified the `PurchaseSubscription` struct:
+  * Added `ShippingAddress`
+  * Added `ShippingAddressID`
+  * Added `ShippingMethodCode`
+  * Added `ShippingAmountInCents`
 
 NOTE: I am awaiting answers from Recurly API that may impact the structure of the `Purchase` struct slightly. I will update this section once this is complete.
 
@@ -261,7 +269,9 @@ NOTE: I am awaiting answers from Recurly API that may impact the structure of th
 
 ## Shipping Addresses
 * Removed `client.ShippingAddresses.GetSubscriptions()`. This method does not exist in the Recurly API per their documentation.
-* In the `ShippingAddress` struct, changed `ID` from `int64` to `int`
+
+## Shipping Methods
+New API added for v2.20.
 
 ## Subscriptions
 * in `client.Subscriptions`: `TerminateWithPartialRefund()`, `TerminateWithFullRefund()` and `TerminateWithoutRefund()` have all been consolidated into `client.Subscriptions.Terminate()`. The `refundType` parameter accepts `partial`, `full`, or `none` respectively.
@@ -269,6 +279,12 @@ NOTE: I am awaiting answers from Recurly API that may impact the structure of th
   * Removed the `MakeUpdate()` method
 * In the `NewSubscription` struct:
   * Changed `UnitAmountInCents` from `int` to `NullInt`
+  * Added `RevenueScheduleType`
+  * Added `ShippingAddress`
+  * Added `ShippingAddressID`
+  * Added `ImportedTrial`
+  * Added `ShippingMethodCode`
+  * Added `ShippingAmountInCents`
 * In the `UpdateSubscription` struct:
   * Changed `UnitAmountInCents` from `int` to `NullInt`
   * Changed `AutoRenew` from `bool` to `NullBool`
@@ -284,5 +300,11 @@ NOTE: I am awaiting answers from Recurly API that may impact the structure of th
   * `ShouldHaveBeenPresent()`
   * `UnableToProcess()`
 * Removed `TransactionResult` embedded type from `CVVResult` and `AVSResult`. All previous fields are accessible directly on the struct now.
+
+## Mock
+ * Changed `NewClient`
+   * Previous: `func NewClient(httpClient *http.Client) *recurly.Client`
+   * New: `func NewClient(subdomain, apiKey string) *Client`
+ * Added examples and Godoc documentation for testing the package using mocks
 
 If you run into any issues with migrating to v1, or find any issues in this documentation, please open an issue.
