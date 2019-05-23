@@ -20,7 +20,7 @@ Major changes:
 * Standardize and simplify pagination
 * Add additional fields and functions that were previously not implemented
 * Rework `NullInt`, `NullBool`, and `NullTime` to reduce common implementation bugs
-* Return `nil, nil` for all `Get()` methods
+* Return `nil, nil` for all `Get()` methods when the item is not found
 
 This migration guide will walk you through updating your code to address all of these changes. We will first start out with high-level, library-wide changes and then explore changes by service.
 
@@ -183,7 +183,7 @@ nullInt.Value() // returns 0, false
 nullInt.IntPtr() // returns nil
 ```
 
-### Return `nil, nil` for all `Get()` methods
+### Return `nil, nil` for all `Get()` methods when the item is not found
 When retrieving an individual item (such as an account, invoice, or subscription): if the item is not found, a nil item and nil error will be returned. This is standard for all functions named `Get()`. All other functions would return a `ClientError` when encountering a `404 Not Found` status code.
 
 ```go
