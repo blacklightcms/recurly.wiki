@@ -8,6 +8,8 @@ Additionally, the internals of the library have been completely rewritten with s
 
 This guide will walk you through migrating to the new v1 version of this library step-by-step. 
 
+> NOTE: If you do not want to (or are not ready to) upgrade, you can pin this library to `v0.1` which was released from the latest `master` before `v1` was released.
+
 > NOTE: This guide does not cover any changes to internals as they are not applicable for end users. Most of the changes should be straightforward, however, if you are a contributor and have any questions/comments, please open an issue.
 
 Major changes:
