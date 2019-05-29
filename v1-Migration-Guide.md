@@ -259,8 +259,6 @@ No significant changes.
   * Added `ShippingMethodCode`
   * Added `ShippingAmountInCents`
 
-NOTE: I am awaiting answers from Recurly API that may impact the structure of the `Purchase` struct slightly. I will update this section once this is complete.
-
 ## Redemptions
 * Renamed `client.Redemptions.GetForAccount` to `client.Redemptions.ListForAccount()`
 * Renamed `client.Redemptions.GetForInvoice()` to `client.Redemptions.ListForInvoice()`
